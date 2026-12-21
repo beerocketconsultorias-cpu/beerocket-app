@@ -1,5 +1,5 @@
 // Service worker mínimo: guarda a "casca" do app para abrir rápido.
-const CACHE = 'beerocket-v1';
+const CACHE = 'beerocket-v2';
 const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo-grego.png', 'icons/logo-vixe.png', 'icons/logo-beerocket.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

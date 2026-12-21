@@ -18,10 +18,6 @@
   .casa:active{transform:scale(.98)}
   .casa img{height:150px;max-width:100%;object-fit:contain}
   .casa span{font-size:17px;font-weight:600}
-  #tela{display:none;position:fixed;inset:0;background:#000}
-  #tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  #voltar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:5;background:rgba(0,0,0,.65);color:#fff;border:1px solid #444;border-radius:20px;padding:8px 14px;font-size:14px}
-  #direto{display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;background:#e3242b;color:#fff;font-weight:600;padding:14px 22px;border-radius:30px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -31,35 +27,14 @@
   <a class="casa" data-casa="grego"><img src="icons/logo-grego.png" alt=""><span>Churrasco Grego PG</span></a>
   <a class="casa" data-casa="vixe"><img src="icons/logo-vixe.png" alt=""><span>Vixe Bar PG</span></a>
 </div>
-<div id="tela">
-  <button id="voltar">‹ Casas</button>
-  <a id="direto" href="#">Abrir o sistema</a>
-  <iframe id="app" allow="clipboard-write; geolocation; camera; microphone"></iframe>
-</div>
 <script>
   // Endereço do sistema de cada casa. Se mudar, troque só aqui.
   const CASAS = {
     grego: "https://script.google.com/macros/s/AKfycbxGnRn2Sxw5BzIuDTamt3YLOTC_3vh-DncdwlGb2hE8_Fvktx_PhRxhoEgrZA_HQPiBNg/exec",
     vixe:  "https://script.google.com/macros/s/AKfycbxGnRn2Sxw5BzIuDTamt3YLOTC_3vh-DncdwlGb2hE8_Fvktx_PhRxhoEgrZA_HQPiBNg/exec"
   };
-  const home = document.getElementById('home'), tela = document.getElementById('tela');
-  const frame = document.getElementById('app'), direto = document.getElementById('direto');
-  let timer;
-  function abrir(casa) {
-    const url = CASAS[casa];
-    home.style.display = 'none'; tela.style.display = 'block'; direto.style.display = 'none';
-    direto.href = url; let carregou = false;
-    frame.onload = () => { carregou = true; };
-    frame.src = url;
-    clearTimeout(timer);
-    timer = setTimeout(() => { if (!carregou) direto.style.display = 'block'; }, 10000);
-    history.pushState({casa}, '', '#' + casa);
-  }
-  function voltar() { tela.style.display = 'none'; home.style.display = 'flex'; frame.src = 'about:blank'; }
-  document.querySelectorAll('.casa').forEach(a => a.onclick = () => abrir(a.dataset.casa));
-  document.getElementById('voltar').onclick = () => history.back();
-  window.onpopstate = () => voltar();
-  if (location.hash.slice(1) in CASAS) { history.replaceState(null, '', location.pathname); abrir(location.hash.slice(1)); }
+  // Abre o sistema da casa escolhida (o Google não deixa abrir dentro de outra página).
+  document.querySelectorAll('.casa').forEach(a => { a.href = CASAS[a.dataset.casa]; });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
