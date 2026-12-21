@@ -4,29 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BeeRocket</title>
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#05080f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
-  html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,sans-serif}
-  #home{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;box-sizing:border-box}
-  #home h1{font-size:18px;font-weight:600;opacity:.8;margin:0 0 6px}
-  .casa{width:100%;max-width:360px;background:#111;border:1px solid #2a2a2a;border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-decoration:none;cursor:pointer}
-  .casa:active{transform:scale(.98)}
-  .casa img{height:150px;max-width:100%;object-fit:contain}
-  .casa span{font-size:17px;font-weight:600}
+  :root{--ouro:#f5b51b;--texto:#f3f1ea;--suave:#9a9aa3}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(120% 70% at 50% 0%,#14110a 0%,#05080f 55%,#000 100%) fixed;}
+  main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:calc(28px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));gap:30px}
+  header{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+  header img{width:96px;height:96px;border-radius:50%;object-fit:cover;
+    box-shadow:0 0 0 2px var(--ouro),0 0 30px rgba(245,181,27,.35)}
+  header h1{margin:0;font-size:26px;letter-spacing:.5px;color:var(--ouro);font-weight:800}
+  header p{margin:0;font-size:14px;color:var(--suave)}
+  .casas{width:100%;max-width:420px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .casa{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;
+    padding:18px 12px 16px;border-radius:20px;background:#000;text-decoration:none;color:var(--texto);
+    border:1px solid #1f1f24;overflow:hidden;transition:transform .12s}
+  .casa:active{transform:scale(.97)}
+  .casa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--cor)}
+  .logo{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+  .logo img{max-width:100%;max-height:100%;object-fit:contain}
+  .casa span{font-size:15px;font-weight:700;text-align:center;line-height:1.25}
+  .casa small{display:block;font-size:12px;font-weight:500;color:var(--suave);margin-top:2px}
+  .grego{--cor:linear-gradient(90deg,#e3242b,#f05a28)}
+  .vixe{--cor:linear-gradient(90deg,#f5c518,#2f9e44)}
+  .vixe .logo img{width:92%}
+  footer{font-size:12px;color:#5d5d66}
 </style>
 </head>
 <body>
-<div id="home">
-  <img src="icons/logo-beerocket.png" alt="BeeRocket" style="width:110px;height:110px;border-radius:24px">
-  <h1>Escolha a casa</h1>
-  <a class="casa" data-casa="grego"><img src="icons/logo-grego.png" alt=""><span>Churrasco Grego PG</span></a>
-  <a class="casa" data-casa="vixe"><img src="icons/logo-vixe.png" alt=""><span>Vixe Bar PG</span></a>
-</div>
+<main>
+  <header>
+    <img src="icons/logo-beerocket.png" alt="BeeRocket">
+    <h1>BeeRocket</h1>
+    <p>Escolha a casa para abrir o sistema</p>
+  </header>
+  <section class="casas">
+    <a class="casa grego" data-casa="grego">
+      <div class="logo"><img src="icons/logo-grego.png" alt=""></div>
+      <span>Churrasco Grego<small>PG</small></span>
+    </a>
+    <a class="casa vixe" data-casa="vixe">
+      <div class="logo"><img src="icons/logo-vixe.png" alt=""></div>
+      <span>Vixe Bar<small>PG</small></span>
+    </a>
+  </section>
+  <footer>BeeRocket Consultorias</footer>
+</main>
 <script>
   // Endereço do sistema de cada casa. Se mudar, troque só aqui.
   const CASAS = {
