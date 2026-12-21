@@ -82,6 +82,20 @@
   .mostrar .d1{animation-delay:.05s}.mostrar .d2{animation-delay:.15s}.mostrar .d3{animation-delay:.3s}
   .mostrar .d4{animation-delay:.45s}.mostrar .d5{animation-delay:.6s}
 
+
+  /* ---------- ENTRADA NA CASA ---------- */
+  #entrada{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+    background:radial-gradient(70% 50% at 50% 42%,var(--glow,#222) 0%,transparent 72%),#03050a;padding:24px;text-align:center}
+  #entrada.ativa{display:flex}
+  #entrada .moldura{width:200px;height:200px;border-radius:32px;background:#000;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--borda);box-shadow:0 20px 60px -15px var(--sombra);animation:entraLogo .8s cubic-bezier(.2,.9,.25,1.2) both}
+  #entrada .moldura img{max-width:88%;max-height:88%;object-fit:contain}
+  #entrada h2{margin:0;font-size:30px;font-weight:900;animation:sobe .6s .25s ease both}
+  #entrada p{margin:-10px 0 0;color:var(--suave);font-size:15px;animation:sobe .6s .4s ease both}
+  #entrada .barra{animation:sobe .5s .5s ease both}
+  #entrada .barra i{background:var(--botao);animation:carrega 1.3s .55s ease forwards}
+  #entrada .assina{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));font-size:12px;color:#6c6c78}
+
   @keyframes gira{to{transform:rotate(360deg)}}
   @keyframes entraLogo{0%{opacity:0;transform:translateY(120px) scale(.3) rotate(-25deg)}100%{opacity:1;transform:none}}
   @keyframes sobe{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}
@@ -119,13 +133,35 @@
   <footer class="anima d5"><b>BeeRocket · Consultoria Inteligente</b><br>Consultor FoodService: Jhoannathan Leite</footer>
 </main>
 
+
+<div id="entrada">
+  <div class="moldura"><img id="entLogo" src="" alt=""></div>
+  <h2 id="entNome"></h2>
+  <p id="entSub"></p>
+  <div class="barra"><i></i></div>
+  <div class="assina">BeeRocket · Consultoria Inteligente</div>
+</div>
 <script>
   // Endereço do sistema de cada casa. Se mudar, troque só aqui.
   const CASAS = {
     grego: "https://script.google.com/macros/s/AKfycbxGnRn2Sxw5BzIuDTamt3YLOTC_3vh-DncdwlGb2hE8_Fvktx_PhRxhoEgrZA_HQPiBNg/exec",
     vixe:  "https://script.google.com/macros/s/AKfycbxGnRn2Sxw5BzIuDTamt3YLOTC_3vh-DncdwlGb2hE8_Fvktx_PhRxhoEgrZA_HQPiBNg/exec"
   };
-  document.querySelectorAll('.casa').forEach(a => { a.href = CASAS[a.dataset.casa]; });
+  // Ao tocar numa casa: mostra a logo e o nome dela e então abre o sistema.
+  const entrada = document.getElementById('entrada');
+  document.querySelectorAll('.casa').forEach(a => {
+    a.href = CASAS[a.dataset.casa];
+    a.addEventListener('click', ev => {
+      ev.preventDefault();
+      entrada.className = 'ativa ' + a.dataset.casa;
+      document.getElementById('entLogo').src = a.querySelector('.logo img').src;
+      document.getElementById('entNome').textContent = a.querySelector('h2').textContent;
+      document.getElementById('entSub').textContent = 'Bem-vindo, equipe! Abrindo o sistema...';
+      setTimeout(() => { location.href = a.href; }, 1900);
+    });
+  });
+  // ao voltar do sistema, esconde a tela de entrada
+  window.addEventListener('pageshow', () => { entrada.className = ''; });
 
   // faíscas saindo do foguete
   const anel = document.getElementById('anel');
