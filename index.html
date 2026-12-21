@@ -11,60 +11,143 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
-  :root{--ouro:#f5b51b;--texto:#f3f1ea;--suave:#9a9aa3}
-  *{box-sizing:border-box}
-  html,body{margin:0;min-height:100%;color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:radial-gradient(120% 70% at 50% 0%,#14110a 0%,#05080f 55%,#000 100%) fixed;}
-  main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:calc(28px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));gap:30px}
-  header{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-  header img{width:96px;height:96px;border-radius:50%;object-fit:cover;
-    box-shadow:0 0 0 2px var(--ouro),0 0 30px rgba(245,181,27,.35)}
-  header h1{margin:0;font-size:26px;letter-spacing:.5px;color:var(--ouro);font-weight:800}
-  header p{margin:0;font-size:14px;color:var(--suave)}
-  .casas{width:100%;max-width:420px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .casa{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;
-    padding:18px 12px 16px;border-radius:20px;background:#000;text-decoration:none;color:var(--texto);
-    border:1px solid #1f1f24;overflow:hidden;transition:transform .12s}
+  :root{--ouro:#f5b51b;--ouro2:#ffd96a;--texto:#f6f3ea;--suave:#9b9ba6}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;color:var(--texto);background:#03050a;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+  /* fundo colmeia */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 32L0 82V66l28 16 28-16v16L28 98z' fill='none' stroke='%23f5b51b' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size:42px 73px}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(90% 55% at 50% 0%,rgba(245,181,27,.16),transparent 70%),
+               radial-gradient(80% 50% at 50% 110%,rgba(245,181,27,.08),transparent 70%)}
+
+  /* ---------- ABERTURA ---------- */
+  #intro{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+    background:radial-gradient(60% 45% at 50% 45%,#1a1406 0%,#03050a 70%);transition:opacity .7s ease,transform .7s ease}
+  #intro.sair{opacity:0;transform:scale(1.08);pointer-events:none}
+  .anel{position:relative;width:170px;height:170px;display:flex;align-items:center;justify-content:center}
+  .anel::before{content:"";position:absolute;inset:-14px;border-radius:50%;
+    background:conic-gradient(from 0deg,transparent 0 55%,var(--ouro) 80%,var(--ouro2) 92%,transparent 100%);
+    -webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);
+    animation:gira 1.6s linear infinite}
+  .anel img{width:170px;height:170px;border-radius:50%;object-fit:cover;
+    box-shadow:0 0 60px rgba(245,181,27,.45);animation:entraLogo 1.1s cubic-bezier(.2,.9,.25,1.25) both}
+  #intro h1{margin:0;font-size:40px;font-weight:900;letter-spacing:.5px;
+    background:linear-gradient(90deg,var(--ouro),var(--ouro2),var(--ouro));-webkit-background-clip:text;background-clip:text;color:transparent;
+    background-size:200% 100%;animation:sobe .8s .55s ease both,brilho 2.2s 1.2s linear infinite}
+  #intro p{margin:-10px 0 0;font-size:15px;color:var(--suave);letter-spacing:3px;text-transform:uppercase;animation:sobe .8s .85s ease both}
+  .barra{width:140px;height:3px;border-radius:3px;background:#1e1e24;overflow:hidden;animation:sobe .6s 1s ease both}
+  .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ouro),var(--ouro2));animation:carrega 1.6s 1.1s ease forwards}
+  .faisca{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--ouro2);opacity:0;
+    box-shadow:0 0 10px var(--ouro);animation:faisca 2.4s ease-out infinite}
+
+  /* ---------- CASAS ---------- */
+  main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;
+    padding:calc(22px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));gap:26px}
+  header{display:flex;align-items:center;gap:14px}
+  header img{width:58px;height:58px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--ouro),0 0 24px rgba(245,181,27,.4)}
+  header b{display:block;font-size:22px;font-weight:900;color:var(--ouro)}
+  header span{font-size:13px;color:var(--suave)}
+  .titulo{margin:6px 0 0;font-size:30px;font-weight:900;line-height:1.1}
+  .titulo em{font-style:normal;color:var(--ouro)}
+  .sub{margin:-16px 0 0;color:var(--suave);font-size:15px}
+  .casas{display:flex;flex-direction:column;gap:18px}
+  .casa{position:relative;display:flex;align-items:center;gap:16px;padding:18px;border-radius:24px;text-decoration:none;color:var(--texto);
+    background:linear-gradient(135deg,var(--t1),#07070a 70%);border:1px solid var(--borda);overflow:hidden;
+    box-shadow:0 14px 40px -18px var(--sombra);transition:transform .15s}
   .casa:active{transform:scale(.97)}
-  .casa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--cor)}
-  .logo{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
-  .logo img{max-width:100%;max-height:100%;object-fit:contain}
-  .casa span{font-size:15px;font-weight:700;text-align:center;line-height:1.25}
-  .casa small{display:block;font-size:12px;font-weight:500;color:var(--suave);margin-top:2px}
-  .grego{--cor:linear-gradient(90deg,#e3242b,#f05a28)}
-  .vixe{--cor:linear-gradient(90deg,#f5c518,#2f9e44)}
-  .vixe .logo img{width:92%}
-  footer{font-size:12px;color:#5d5d66}
+  .casa::before{content:"";position:absolute;width:220px;height:220px;left:-60px;top:-60px;border-radius:50%;
+    background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none}
+  .logo{position:relative;flex:0 0 118px;height:118px;display:flex;align-items:center;justify-content:center;
+    border-radius:20px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  .logo img{max-width:92%;max-height:92%;object-fit:contain}
+  .info{position:relative;flex:1;min-width:0}
+  .info h2{margin:0;font-size:21px;font-weight:800;line-height:1.15}
+  .info p{margin:4px 0 14px;font-size:13px;color:var(--suave)}
+  .entrar{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-weight:800;font-size:14px;
+    color:#111;background:var(--botao)}
+  .entrar::after{content:"→";font-size:16px}
+  .grego{--t1:rgba(227,36,43,.28);--borda:rgba(227,36,43,.35);--glow:rgba(240,90,40,.35);--sombra:rgba(227,36,43,.6);
+    --botao:linear-gradient(90deg,#ff5a3c,#e3242b)}
+  .grego .entrar{color:#fff}
+  .vixe{--t1:rgba(245,197,24,.22);--borda:rgba(245,197,24,.35);--glow:rgba(47,158,68,.3);--sombra:rgba(245,197,24,.45);
+    --botao:linear-gradient(90deg,#f5c518,#7bc043)}
+  footer{margin-top:auto;text-align:center;font-size:12px;color:#5d5d68;letter-spacing:1px}
+  /* entrada animada */
+  .mostrar .anima{animation:sobe .7s ease both}
+  .anima{opacity:0}
+  .mostrar .d1{animation-delay:.05s}.mostrar .d2{animation-delay:.15s}.mostrar .d3{animation-delay:.3s}
+  .mostrar .d4{animation-delay:.45s}.mostrar .d5{animation-delay:.6s}
+
+  @keyframes gira{to{transform:rotate(360deg)}}
+  @keyframes entraLogo{0%{opacity:0;transform:translateY(120px) scale(.3) rotate(-25deg)}100%{opacity:1;transform:none}}
+  @keyframes sobe{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}
+  @keyframes brilho{to{background-position:-200% 0}}
+  @keyframes carrega{to{width:100%}}
+  @keyframes faisca{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head>
 <body>
-<main>
-  <header>
+<div id="intro">
+  <div class="anel" id="anel"><img src="icons/logo-beerocket.png" alt=""></div>
+  <h1>BeeRocket</h1>
+  <p>Gestão que decola</p>
+  <div class="barra"><i></i></div>
+</div>
+
+<main id="home">
+  <header class="anima d1">
     <img src="icons/logo-beerocket.png" alt="BeeRocket">
-    <h1>BeeRocket</h1>
-    <p>Escolha a casa para abrir o sistema</p>
+    <div><b>BeeRocket</b><span>Consultorias</span></div>
   </header>
+  <h1 class="titulo anima d2">Bem-vindo! <br>Escolha sua <em>casa</em></h1>
+  <p class="sub anima d2">Toque para abrir o sistema</p>
   <section class="casas">
-    <a class="casa grego" data-casa="grego">
+    <a class="casa grego anima d3" data-casa="grego">
       <div class="logo"><img src="icons/logo-grego.png" alt=""></div>
-      <span>Churrasco Grego<small>PG</small></span>
+      <div class="info"><h2>Churrasco Grego</h2><p>PG · A casa do autêntico</p><span class="entrar">Entrar</span></div>
     </a>
-    <a class="casa vixe" data-casa="vixe">
+    <a class="casa vixe anima d4" data-casa="vixe">
       <div class="logo"><img src="icons/logo-vixe.png" alt=""></div>
-      <span>Vixe Bar<small>PG</small></span>
+      <div class="info"><h2>Vixe Bar</h2><p>PG</p><span class="entrar">Entrar</span></div>
     </a>
   </section>
-  <footer>BeeRocket Consultorias</footer>
+  <footer class="anima d5">BEEROCKET CONSULTORIAS</footer>
 </main>
+
 <script>
   // Endereço do sistema de cada casa. Se mudar, troque só aqui.
   const CASAS = {
     grego: "https://script.google.com/macros/s/AKfycbxGnRn2Sxw5BzIuDTamt3YLOTC_3vh-DncdwlGb2hE8_Fvktx_PhRxhoEgrZA_HQPiBNg/exec",
     vixe:  "https://script.google.com/macros/s/AKfycbxGnRn2Sxw5BzIuDTamt3YLOTC_3vh-DncdwlGb2hE8_Fvktx_PhRxhoEgrZA_HQPiBNg/exec"
   };
-  // Abre o sistema da casa escolhida (o Google não deixa abrir dentro de outra página).
   document.querySelectorAll('.casa').forEach(a => { a.href = CASAS[a.dataset.casa]; });
+
+  // faíscas saindo do foguete
+  const anel = document.getElementById('anel');
+  for (let i = 0; i < 14; i++) {
+    const f = document.createElement('i'); f.className = 'faisca';
+    const ang = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 80;
+    f.style.setProperty('--x', Math.cos(ang) * dist + 'px'); f.style.setProperty('--y', Math.sin(ang) * dist + 'px');
+    f.style.animationDelay = (0.6 + Math.random() * 1.6) + 's';
+    anel.appendChild(f);
+  }
+
+  // abertura: some sozinha em ~3s, ou ao tocar
+  const intro = document.getElementById('intro'), home = document.getElementById('home');
+  let fechou = false;
+  function fecharIntro() {
+    if (fechou) return; fechou = true;
+    intro.classList.add('sair'); home.classList.add('mostrar');
+    setTimeout(() => intro.remove(), 800);
+  }
+  setTimeout(fecharIntro, 2900);
+  intro.addEventListener('click', fecharIntro);
+  if (location.hash === '#sem-abertura') fecharIntro();
+
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
